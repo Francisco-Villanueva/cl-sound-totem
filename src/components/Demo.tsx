@@ -9,7 +9,13 @@ import {
   downtimeByShiftSeconds,
 } from "../utils";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Table,
   TableHeader,
@@ -300,7 +306,7 @@ export default function DemoDashboardShadcn() {
       </div>
 
       {/* Top causas + Timeline */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2  gap-6">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base">Top causas por downtime</CardTitle>
@@ -352,13 +358,34 @@ export default function DemoDashboardShadcn() {
               Timeline{" "}
               {machineId ? `– ${machineId}` : "(seleccioná una máquina)"}
             </CardTitle>
+            <CardDescription>
+              <div className="flex gap-3 text-xs text-muted-foreground">
+                <div className="flex items-center gap-1">
+                  <span className="inline-block w-3 h-3 bg-emerald-500 rounded-sm" />
+                  Start
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="inline-block w-3 h-3 bg-red-500 rounded-sm" />
+                  Delay
+                </div>
+                <div className="flex items-center gap-1">
+                  <span className="inline-block w-3 h-3 bg-gray-400 rounded-sm" />
+                  Stop
+                </div>
+              </div>
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            {machineId ? (
+            {machineId !== ALL ? (
               <Timeline items={selectedTimeline} />
             ) : (
-              <div className="text-sm text-muted-foreground">
-                Elegí una máquina para ver el timeline del rango/turno.
+              <div className="space-y-2">
+                {Object.keys(timelines).map((machineId) => (
+                  <div className="lex gap-2 items-center">
+                    <p>{machineId}</p>
+                    <Timeline items={timelines[machineId]} />
+                  </div>
+                ))}
               </div>
             )}
           </CardContent>

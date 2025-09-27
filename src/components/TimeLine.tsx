@@ -42,20 +42,6 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
           );
         })}
       </div>
-      <div className="flex gap-3 text-xs text-muted-foreground">
-        <div className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 bg-emerald-500 rounded-sm" />
-          Start
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 bg-red-500 rounded-sm" />
-          Delay
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 bg-gray-400 rounded-sm" />
-          Stop
-        </div>
-      </div>
     </div>
   );
 }

@@ -305,7 +305,6 @@ export type TimelineItem = {
   start: Date;
   end: Date;
   seconds: number;
-  // para UI: etiquetas
   label?: string;
   cause?: string;
   sub_cause?: string | null;
@@ -384,16 +383,6 @@ export function downtimeByShiftSeconds(
   return total;
 }
 
-//////////////////////////
-// Carga del seed (opcional)
-//////////////////////////
-
-/**
- * Si querés fetch desde /public/seed.json en Next.js:
- *
- * const seed = await (await fetch("/seed.json")).json() as Seed;
- * const store = buildStore(seed);
- */
 export type Store = {
   machines: Machine[];
   users: User[];
